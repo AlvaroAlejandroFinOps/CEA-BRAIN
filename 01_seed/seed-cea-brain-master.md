@@ -8,7 +8,8 @@
 > 3. **Estado de Avance Real:** Los componentes etiquetados como `[FALTANTE]` reflejan el trabajo en progreso (WIP) real del proyecto, no defectos de este documento.
 
 ## Seed Changelog
-- `2026-10-22`: `[CONFIRMADO]` Reingeniería integral a v3.1 completada vía `/ultra-thinking` y `/seedMaster`. Implementación del pipeline de evaluación en dos fases (L1 Heurístico Determinista <= 15ms y L2 Semántico Condicional), motor de compactación inmutable `ContextCompactor`, gobernador de ciclo de vida de sesión (Handoff, Fork, Prune), adaptador universal `LocalEndpointAdapter` (`urllib.request`), mitigación de la superficie de tensión (creación de `./AGENTS.md`, `./run_audit.sh`, `./.github/workflows/ci.yml`) y expansión de la suite de pruebas a 61/61 tests PASSED en 5.44s. Auditoría de madurez MetricsThinking™ v3.0 actualizada a 78.75% (Banda: Madurez Avanzada / Pre-producción) y artefactos sincronizados en `./artifacts/`.
+- `2026-10-25`: `[CONFIRMADO]` Delta-seeding contra `716e8fa`: metadatos y firmas AST resincronizados con el árbol físico; corregidos contratos de `ContextCompactor`, `PolicyEngine`, `LocalEndpointAdapter`, `ContextAuditor` y CLI. La fuente canónica MetricsThinking™ permanece en 78.75% (Madurez Avanzada / Pre-producción). La evaluación batch ejecutó 5/5 casos; la suite recolectó 61 pruebas y obtuvo 59 PASS + 2 fallos E2E dependientes del ejecutable `python` del host, mientras los dos comandos CLI equivalentes pasaron con Pydantic v2. Benchmark repetido sobre 501,600 bytes: extracción de señales 5.699-9.038 ms, pero gate integrado 15.879-29.356 ms, dejando `[INV-05]` incumplida en el camino medido. Se documentaron además la baliza MetricsThinking desalineada, el `GeminiAdapter` remoto aún stub, el route `circuit_breaker_halt` no emitido y la ausencia del validador opcional de cobertura del seed.
+- `2026-10-22`: `[DECLARADO]` Registro histórico de la reingeniería v3.1 vía `/ultra-thinking` y `/seedMaster`: pipeline L1/L2, `ContextCompactor`, primitivas de ciclo de vida, `LocalEndpointAdapter`, `./AGENTS.md`, `./run_audit.sh` y CI. Ese registro reportó 61/61 pruebas en 5.44s y MetricsThinking™ 78.75%; la revalidación actual se detalla en la entrada `2026-10-25`.
 - `2026-10-21`: `[CONFIRMADO]` Actualización a especificación ThinkingSeed Master v3.0. Integración de balizas `.context.yaml` (24 nodos) y mapa satelital `.context/tree.json`. Auditoría de madurez MetricsThinking™ (68.75% LLMOps Profile v3.0) y roadmap de remediación P1/P2 en `artifacts/plans/active/INFERRED_ROADMAP.md`. Extracción simbólica AST exhaustiva de 1 línea, eliminación de rutas absolutas locales y adición de análisis adversarial de superficie de tensión en Sección 7.
 
 ---
@@ -20,18 +21,19 @@ project_name: "CEA Brain"
 repository_name: "CEA Brain"
 project_type: "library"
 repository_mode: "single-project"
-generated_at: "2026-10-22T09:56:00-03:00"
-generated_by: "Antigravity Agent (Gemini 3.8 Flash)"
+generated_at: "2026-10-25T16:39:45-03:00"
+generated_by: "Codex (GPT-5.6 Sol)"
 repository_root: "./"
 git_branch: "master"
-git_commit: "5e2758d"
+git_commit: "716e8fa"
 working_tree_state: "dirty"
 analysis_mode: "static+git+validated"
 coverage_level: "high"
 known_analysis_limits:
-  - "Validación de inferencia remota con Gemini requiere clave API GEMINI_API_KEY en variables de entorno."
-  - "Inferencia LLM local soportada mediante CLI Antigravity (agy.exe) y endpoints HTTP universales (Ollama, vLLM)."
-  - "Gate determinista L1 optimizado en zlib level=1 verificado en <15ms sobre payloads de 128k tokens (~512 KB)."
+  - "GeminiAdapter retorna un mock sin credencial y conserva la integración remota real como NotImplementedError; la inferencia Gemini no está validada E2E."
+  - "La suite local recolectó 61 pruebas: 59 pasaron y 2 E2E fallaron por resolver Pydantic v1 desde el ejecutable python del host; los comandos CLI equivalentes y la evaluación batch 5/5 pasaron con Pydantic v2 aislado."
+  - "La extracción determinista sobre 501600 bytes midió 5.699-9.038 ms, pero el gate integrado midió 15.879-29.356 ms y excedió INV-05."
+  - "No existe ./scripts/test_seed_coverage.py; el gate específico de cobertura del seed no pudo ejecutarse."
 ```
 
 ### 0.1 Instrucciones para el modelo receptor
@@ -49,18 +51,18 @@ known_analysis_limits:
 ## 1. RESUMEN EJECUTIVO Y ALCANCE
 
 ### 1.1 Proyecto en una frase
-`[CONFIRMADO]` **CEA Brain v3.1** es un Kernel y Gateway transversal de observabilidad contextual y gobernanza de ciclo de vida para aplicaciones con Modelos de Lenguaje (LLMs), que implementa un pipeline de evaluación en dos fases (L1 Heurístico Determinista ultra-rápido $\le 15\text{ ms}$ y L2 Semántico Condicional), motor de compactación inmutable y disparadores matemáticos de ciclo de vida (Handoff, Fork, Prune), preservando intacto el Contrato Epistémico Absoluto.
+`[CONFIRMADO]` **CEA Brain v3.1** es un Kernel y Gateway transversal de observabilidad contextual y gobernanza de ciclo de vida para aplicaciones con Modelos de Lenguaje (LLMs), que implementa un pipeline de evaluación en dos fases (L1 Heurístico Determinista con objetivo $\le 15\text{ ms}$ y L2 Semántico Condicional), motor de compactación inmutable y primitivas de ciclo de vida (Handoff, Fork, Prune), preservando el Contrato Epistémico Absoluto. `[CONFIRMADO]` El presupuesto integrado de L1 no se cumple en el benchmark local descrito en la Sección 7.
 
 ### 1.2 Problema que resuelve
 - **Degradación de señal y fatiga contextual:** Pérdida de coherencia, interferencia entre turnos contradictorios y dilución de restricciones críticas en ventanas de contexto extensas `[CONFIRMADO]`.
 - **Confabulación mecanicista:** Tendencia frecuente de los evaluadores basados en LLMs a inventar fallas internas de atención o estados físicos no observables de KV Cache sin evidencia física `[CONFIRMADO]`.
-- **Latencia y sobrecoste de evaluación LLM:** Evaluar context windows masivas con modelos de frontera para cada turno introduce latencias inaceptables (>2-5s); el L1 Fast Gate resuelve el 70-80% de turnos estables en $\le 15\text{ ms}$ sin invocar inferencia LLM `[CONFIRMADO]`.
+- **Latencia y sobrecoste de evaluación LLM:** Evaluar ventanas extensas mediante L2 puede introducir latencia y coste; L1 permite omitir inferencia semántica cuando `route == PASS` `[CONFIRMADO]`. La tasa de bypass del 70-80% y el SLA integrado $\le 15\text{ ms}$ permanecen `[NO VERIFICADO]` para este snapshot.
 - **Falta de gobernanza activa y mutación segura:** Ausencia de mecanismos inmutables para podar ruido de herramientas, deduplicar documentos inyectados o re-anclar directivas del sistema sin corromper el contrato de entrada `[CONFIRMADO]`.
-- **Vendor lock-in en inferencia local:** Dependencia exclusiva de un único runtime; resuelta en v3.1 mediante adaptadores desacoplados para `agy.exe`, endpoints HTTP estándar (Ollama, vLLM, OpenAI-compatible vía `urllib.request`) y Google Gemini API `[CONFIRMADO]`.
+- **Vendor lock-in en inferencia local:** La dependencia exclusiva de un único runtime se reduce mediante `agy.exe` y endpoints HTTP OpenAI-compatible vía `urllib.request` `[CONFIRMADO]`; la ruta remota Gemini permanece incompleta `[FALTANTE]`.
 
 ### 1.3 Usuarios y sistemas consumidores
 - **Ingenieros de Agentes y Arquitecturas LLM:** Gateway de pre-vuelo y pre-dispatch para auditar, rutear o compactar ventanas de contexto `[CONFIRMADO]`.
-- **Orquestadores Agénticos Autónomos:** Disparo automático de Session Lifecycle Gates (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`) gobernados por `PolicyEngine` `[CONFIRMADO]`.
+- **Orquestadores Agénticos Autónomos:** Consumo de primitivas de Session Lifecycle (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`) y autorización mediante `PolicyEngine` `[CONFIRMADO]`; el disparo automático de esos estados no está implementado `[FALTANTE]`.
 - **Suites de Evaluación y CI/CD:** Banco de pruebas automatizado contra datasets adversariales para prevenir regresiones en prompts `[CONFIRMADO]`.
 - **Desarrolladores y QA en Antigravity IDE / Terminal:** Simulación interactiva (Live Stress Test) con telemetría de tokens, tracking de hash de prefijo y reporte multi-formato `[CONFIRMADO]`.
 - **Equipos de Gobernanza y Confiabilidad:** Auditoría formal y generación de reportes periciales de riesgo operacional `[DECLARADO]`.
@@ -68,11 +70,11 @@ known_analysis_limits:
 ### 1.4 Alcance y límites del sistema
 - **In Scope:**
   - Diagnóstico formal de 6 dimensiones contextuales canónicas (`instruction_conflict`, `task_ambiguity`, `context_contamination`, `evidence_quality`, `state_integrity`, `redundancy_pressure`) más 3 sub-métricas deterministas (`lexical_redundancy`, `positional_decay`, `prefix_volatility`) `[CONFIRMADO]`.
-  - Gate Determinista L1 ultra-rápido ($\le 15\text{ ms}$ en 128k tokens / 512 KB): redundancia léxica vía `zlib` level=1, `NCD` selectivo con pre-filtro de longitud ($\Delta L \le 20\%$), detección de dispersión posicional (Lost-in-the-Middle, zona $0.35 \le p \le 0.75$), volatilidad estática de prefijo ($p < 0.15$) y hash tracking inter-turno `[CONFIRMADO]`.
+  - Gate Determinista L1 con objetivo $\le 15\text{ ms}$ en 128k tokens / 512 KB: redundancia léxica vía `zlib` level=1, `NCD` selectivo con pre-filtro de longitud ($\Delta L \le 20\%$), detección de dispersión posicional (Lost-in-the-Middle, zona $0.35 \le p \le 0.75$), volatilidad estática de prefijo ($p < 0.15$) y hash tracking inter-turno `[CONFIRMADO]`; cumplimiento integrado del SLA `[FALTANTE]`.
   - Ruteo condicional L1/L2: emisión directa de `AuditResult` en verde (`route == PASS`) o invocación semántica en amarillo/rojo (`FORCE_L2_AUDIT`, `REMEDIATE_FIRST`, `CIRCUIT_BREAKER_HALT`) `[CONFIRMADO]`.
   - Motor de compactación inmutable (`ContextCompactor`): poda de herramientas antiguas, deduplicación de documentos, re-anclaje de directivas al fondo y payload de relevo con validación de schema `[CONFIRMADO]`.
   - Gobernanza de ciclo de vida (`PolicyEngine`): verificación de permisos de compactación según modo (`audit_only`, `recommend`, `human_review`, `dry_run`) `[CONFIRMADO]`.
-  - Arquitectura Hexagonal con 3 adaptadores: `AntigravityAdapter` (`agy.exe`), `LocalEndpointAdapter` (`urllib.request` standard library) y `GeminiAdapter` (`google.genai` / mock fallback) `[CONFIRMADO]`.
+  - Arquitectura Hexagonal con 3 adaptadores: `AntigravityAdapter` (`agy.exe`), `LocalEndpointAdapter` (`urllib.request`) y `GeminiAdapter` (mock sin credencial; llamada remota real pendiente) `[CONFIRMADO]`.
   - Launchers multiplataforma: PowerShell Windows (`./run_audit.ps1`) y POSIX Bash (`./run_audit.sh`) `[CONFIRMADO]`.
   - CI automatizado mediante GitHub Actions (`./.github/workflows/ci.yml`) `[CONFIRMADO]`.
 - **Out of Scope:**
@@ -99,7 +101,7 @@ known_analysis_limits:
 │   └── tree.json
 ├── .github/                               # Automatización de integración continua
 │   └── workflows/
-│       └── ci.yml                         # Workflow GitHub Actions (Python 3.10-3.12, pytest)
+│       └── ci.yml                         # Workflow multi-OS Python 3.9-3.12, pytest
 ├── .gitignore
 ├── 01_seed/                               # Memoria técnica pasiva y ADN arquitectónico
 │   ├── .context.yaml
@@ -118,9 +120,8 @@ known_analysis_limits:
 │   │   ├── active/
 │   │   │   ├── implementation_plan.md
 │   │   │   ├── INFERRED_ROADMAP.md
-│   │   │   └── INSTRUCCION_MAESTRA_CONTEXT_ENTROPY_AUDITOR.md
-│   │   └── archive/
-│   ├── MetricsThinking.json               # Telemetría de auditoría de madurez (68.75% -> 85.0%)
+│   │   └── archive/                        # Incluye la instrucción maestra histórica
+│   ├── MetricsThinking.json               # Telemetría canónica de madurez: 78.75%
 │   └── MetricsThinking.md                 # Reporte formal de madurez del proyecto
 ├── config/                                # Configuraciones operacionales
 │   ├── .context.yaml
@@ -152,13 +153,13 @@ known_analysis_limits:
 │   ├── auditor-technical-en.md
 │   ├── auditor-technical-es.md
 │   └── v0-original.md
-├── schemas/                               # Contratos JSON Schema oficiales (Draft 7 / 2020-12)
+├── schemas/                               # Contratos JSON Schema oficiales (Draft 7)
 │   ├── .context.yaml
 │   ├── audit-input.schema.json
 │   └── audit-result.schema.json
 ├── scripts/                               # Scripts utilitarios y de evaluación
 │   ├── evaluate.py                        # Evaluación por lotes contra eval_dataset.jsonl
-│   └── CEA Brain.md
+│   └── Context Entropy Auditor.md
 ├── src/
 │   └── context_auditor/                   # Paquete principal Python
 │       ├── __init__.py
@@ -179,7 +180,7 @@ known_analysis_limits:
 │       │   └── gemini.py                  # Adaptador para Google Gemini API
 │       └── normalizers/
 │           └── __init__.py                # Normalizador tolerante de entrada
-├── tests/                                 # Suite automatizada (61 tests PASS)
+├── tests/                                 # Suite automatizada (61 tests recolectados)
 │   ├── e2e/
 │   │   └── test_cli.py                    # Pruebas e2e de CLI y opciones interactivas
 │   └── unit/
@@ -205,17 +206,17 @@ known_analysis_limits:
 ```
 
 ### 2.3 Responsabilidad por módulo clave
-- `./src/context_auditor/auditor.py`: Orquestador principal (`ContextAuditor`). Ejecuta validación, normalización, señales L1 deterministas y `compute_l1_gate()`. Si la ruta es `PASS` y no se fuerza evaluación semántica, construye `AuditResult` en verde con `EpistemicStatus.RUNTIME_MEASURED` en sub-15ms sin invocar el LLM; en caso contrario, delega al adaptador L2 `[CONFIRMADO]`.
+- `./src/context_auditor/auditor.py`: Orquestador principal (`ContextAuditor`). Ejecuta validación, normalización, señales L1 deterministas y `compute_l1_gate()`. Si la ruta es `PASS` y no se fuerza evaluación semántica, construye `AuditResult` sin invocar el LLM; en caso contrario, delega al adaptador L2 `[CONFIRMADO]`. El tiempo integrado observado excede 15 ms y se documenta en la Sección 7 `[CONFIRMADO]`.
 - `./src/context_auditor/signals.py`: Motor determinista L1. Calcula redundancia léxica con `zlib.compress(level=1)`, `NCD` pairwise selectivo ($\Delta L \le 20\%$), sesgo posicional Lost-in-the-Middle ($0.35 \le p \le 0.75$), volatilidad de prefijo ($p < 0.15$) con hash SHA-256 e inspección de churn contra telemetría previa, y drift de estado de herramientas `[CONFIRMADO]`.
-- `./src/context_auditor/scoring.py`: Implementa `compute_l1_gate()`, `synthesize_l1_dimension_scores()`, `quantize_to_schema_enum()` (alineado a los enums `[0, 25, 50, 75, 100]` del esquema), cálculo ponderado del IRC y las 5 reglas de override crítico `[CONFIRMADO]`.
+- `./src/context_auditor/scoring.py`: Implementa `compute_l1_gate()`, `synthesize_l1_dimension_scores()`, `quantize_to_schema_enum()` (alineado a los enums `[0, 25, 50, 75, 100]` del esquema), cálculo ponderado del IRC y 4 condiciones de override que pueden emitir 5 identificadores de regla `[CONFIRMADO]`.
 - `./src/context_auditor/compactor.py`: Motor de compactación puramente inmutable (`ContextCompactor`). Implementa `prune_stale_tools()`, `deduplicate_documents()`, `reanchor_instructions()` y `generate_handoff_payload()`. Opera sobre copias profundas y valida cada salida contra `audit-input.schema.json` `[CONFIRMADO]`.
 - `./src/context_auditor/policies.py`: Gobernanza operacional (`PolicyEngine`). Define constantes de acciones de ciclo de vida (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`, etc.) y valida permisos de ejecución (`can_execute_compaction`) según el modo configurado `[CONFIRMADO]`.
 - `./src/context_auditor/adapters/local_endpoint.py`: Adaptador HTTP universal sin dependencias externas (`urllib.request`). Soporta cualquier endpoint compatible con OpenAI / Ollama / vLLM con timeouts y deserialización robusta `[CONFIRMADO]`.
 - `./src/context_auditor/adapters/antigravity.py`: Adaptador local para CLI `agy.exe`. Captura `stdout` y `stderr` de forma aislada, decodifica con reemplazo de caracteres y ejecuta deserialización defensiva en 4 capas `[CONFIRMADO]`.
-- `./src/context_auditor/adapters/gemini.py`: Adaptador remoto para Google Gemini API vía `google.genai` con soporte de fallback mock para pruebas `[CONFIRMADO]`.
+- `./src/context_auditor/adapters/gemini.py`: Stub de adaptador Gemini: devuelve evaluación mock sin credencial y lanza `NotImplementedError` cuando se intenta la ruta remota `[CONFIRMADO]`.
 - `./src/context_auditor/interactive.py`: Implementa `BenchmarkSession` y `InteractiveAuditorCLI` con persistencia atómica (`.tmp` + `os.replace()`), tracking de hash de prefijo inter-turno y visualización en consola `[CONFIRMADO]`.
 - `./src/context_auditor/cli.py`: Entry point con resolución automática de adaptadores, banderas `--fast-gate-only`, `--force-semantic`, `--endpoint-url`, y modo interactivo `[CONFIRMADO]`.
-- `./run_audit.ps1` & `./run_audit.sh`: Launchers multiplataforma con auto-detección de entorno, selección de modelo y parámetros amigables `[CONFIRMADO]`.
+- `./run_audit.ps1` y `./run_audit.sh`: Launchers multiplataforma con selección de modelo y parámetros amigables `[CONFIRMADO]`; sus divergencias de resolución y fallback se registran en la Sección 7.
 - `./AGENTS.md`: Bootloader canónico, invariantes de ingeniería y directivas de contexto para agentes autónomos `[CONFIRMADO]`.
 
 ### 2.4 Invariantes Arquitectónicos Obligatorios
@@ -236,11 +237,11 @@ known_analysis_limits:
 2. **CLI de Línea de Comandos (`./src/context_auditor/cli.py`):**
    - Modo rápido determinista L1: `python -m src.context_auditor.cli examples/healthy-conversation.json --fast-gate-only`
    - Modo semántico forzado: `python -m src.context_auditor.cli examples/instruction-conflict.json --adapter antigravity --force-semantic`
-   - Modo endpoint universal local: `python -m src.context_auditor.cli examples/tool-state-drift.json --adapter local_endpoint --endpoint-url http://localhost:11434/v1/chat/completions --model llama3`
+   - Modo endpoint universal local: `python -m src.context_auditor.cli examples/tool-state-drift.json --adapter local_endpoint --endpoint-url http://localhost:11434/v1 --model qwen2.5:7b`
    - Modo interactivo: `python -m src.context_auditor.cli --interactive`
 3. **SDK Programático en Python:**
    - Pipeline completo: `result = ContextAuditor(llm_adapter=adapter).audit(raw_payload, fast_gate_only=False)`
-   - Compactador inmutable: `clean_input = ContextCompactor.prune_stale_tools(audit_input, keep_last_n=3)`
+   - Compactador inmutable: `clean_input = ContextCompactor().prune_stale_tools(audit_input, keep_recent=3)`
 4. **Script de Evaluación por Lotes (`./scripts/evaluate.py`):**
    - Ejecución batch: `python scripts/evaluate.py`
 
@@ -274,7 +275,7 @@ known_analysis_limits:
   • synthesize_l1_dimension_scores()              [BaseLLMAdapter: evaluate_context]
   • EpistemicStatus.RUNTIME_MEASURED                ├── AntigravityAdapter (agy.exe)
   • compute_irc() determinista                      ├── LocalEndpointAdapter (HTTP universal)
-  • Zero LLM Latency & Zero Cost                    └── GeminiAdapter (google.genai)
+  • Sin llamada LLM en esta ruta                    └── GeminiAdapter (mock / remoto pendiente)
        │                                                   │
        │                                                   ▼
        │                                        [Semantic Dimension Scores]
@@ -302,10 +303,10 @@ known_analysis_limits:
 
 ### 3.3 Ciclo de vida de la ejecución y estados
 - **Rutas del Gate L1 (`GateRoute`):**
-  - `pass`: Todas las métricas deterministas en verde. Auditoría resuelta en L1 en $\le 15\text{ ms}$ `[CONFIRMADO]`.
+  - `pass`: Todas las métricas deterministas en verde. Auditoría resuelta en L1 sin invocar un LLM `[CONFIRMADO]`; el objetivo $\le 15\text{ ms}$ no se cumplió para el gate integrado en el benchmark local `[CONFIRMADO]`.
   - `force_l2_audit`: Conflicto potencial, ambigüedad o deriva detectada. Se escala al evaluador semántico L2 `[CONFIRMADO]`.
   - `remediate_first`: Redundancia extrema o saturación crítica de herramientas. Requiere compactación previa `[CONFIRMADO]`.
-  - `circuit_breaker_halt`: Fallo catastrófico de integridad de contexto o desbordamiento irreversible `[CONFIRMADO]`.
+  - `circuit_breaker_halt`: Valor admitido por modelos y JSON Schema `[CONFIRMADO]`, pero `compute_l1_gate()` no contiene una rama que lo emita `[FALTANTE]`.
 - **Estados de Severidad Contextual (`OverallStatus`):**
   - `stable` (IRC: 0.0 - 24.9) `[CONFIRMADO]`
   - `moderate` (IRC: 25.0 - 49.9) `[CONFIRMADO]`
@@ -342,37 +343,56 @@ known_analysis_limits:
 - `./src/context_auditor/signals.py::analyze_positional_bias(messages: List[Message], documents: List[Document]) -> Dict[str, Any] | Detección de Lost-in-the-Middle y directivas en zona degradada p in [0.35, 0.75]`
 - `./src/context_auditor/signals.py::audit_prefix_stability(messages: List[Message], runtime_telemetry: Dict[str, Any]) -> Dict[str, Any] | Auditoría de volatilidad en p < 0.15 y hash tracking sin violar INV-02`
 - `./src/context_auditor/signals.py::track_tool_state_drift(messages: List[Message], tool_events: List[ToolEvent]) -> Dict[str, Any] | Rastreo simbólico de discrepancias y referencias a IDs de tools inexistentes`
-- `./src/context_auditor/signals.py::extract_deterministic_signals(audit_input: AuditInput) -> Dict[str, Any] | Suite determinista L1 consolidada (<15ms)`
+- `./src/context_auditor/signals.py::extract_deterministic_signals(audit_input: AuditInput) -> Dict[str, Any] | Suite determinista L1; benchmark local 501600 bytes: 5.699-9.038 ms`
 - `./src/context_auditor/scoring.py::load_scoring_config() -> Dict[str, Any] | Carga configuración y ponderaciones desde config/scoring_defaults.yaml`
 - `./src/context_auditor/scoring.py::compute_base_status(score: float, thresholds: Dict[str, float]) -> OverallStatus | Mapea IRC a status base`
 - `./src/context_auditor/scoring.py::quantize_to_schema_enum(value: float) -> int | Cuantiza métrica continua al enum [0, 25, 50, 75, 100] de JSON Schema`
 - `./src/context_auditor/scoring.py::synthesize_l1_dimension_scores(signals: Dict[str, Any]) -> DimensionScores | Mapea señales L1 a las 6 dimensiones obligatorias cuantizadas`
-- `./src/context_auditor/scoring.py::compute_l1_gate(signals: Dict[str, Any], config: Optional[Dict[str, Any]] = None) -> L1GateVerdict | Evalúa triggers deterministas y asigna ruta L1`
-- `./src/context_auditor/scoring.py::compute_irc(dimensions: DimensionScores, evidence_coverage: float, task_requires_factual: bool = False) -> Tuple[float, OverallStatus, list[str]] | Función matemática pura: calcula IRC lineal ponderado y evalúa 5 overrides`
-- `./src/context_auditor/compactor.py::ContextCompactor.prune_stale_tools(audit_input: AuditInput, keep_last_n: int = 5) -> AuditInput | Poda llamadas a herramientas antiguas sobre copia profunda validada`
-- `./src/context_auditor/compactor.py::ContextCompactor.deduplicate_documents(audit_input: AuditInput) -> AuditInput | Elimina documentos idénticos o duplicados por hash de contenido`
+- `./src/context_auditor/scoring.py::compute_l1_gate(signals: Dict[str, Any], config: Dict[str, Any]) -> L1GateVerdict | Evalúa triggers deterministas y asigna ruta L1`
+- `./src/context_auditor/scoring.py::compute_irc(dimensions: DimensionScores, evidence_coverage: float, task_requires_factual: bool = False) -> Tuple[float, OverallStatus, list[str]] | Función matemática pura: calcula IRC lineal ponderado y evalúa 4 condiciones de override`
+- `./src/context_auditor/compactor.py::ContextCompactor() -> ContextCompactor | Motor de compactación inmutable con validación de salida`
+- `./src/context_auditor/compactor.py::ContextCompactor.prune_stale_tools(audit_input: AuditInput, keep_recent: int = 3) -> AuditInput | Compacta resultados antiguos sobre copia profunda y sincroniza mensajes tool`
+- `./src/context_auditor/compactor.py::ContextCompactor.deduplicate_documents(audit_input: AuditInput, ncd_threshold: float = 0.15) -> AuditInput | Elimina duplicados exactos SHA-256 y cercanos por NCD`
 - `./src/context_auditor/compactor.py::ContextCompactor.reanchor_instructions(audit_input: AuditInput) -> AuditInput | Re-posiciona instrucciones críticas desplazadas fuera del Lost-in-the-Middle`
-- `./src/context_auditor/compactor.py::ContextCompactor.generate_handoff_payload(audit_input: AuditInput, summary: Optional[str] = None) -> AuditInput | Compacta contexto histórico en un checkpoint de relevo validado`
+- `./src/context_auditor/compactor.py::ContextCompactor.generate_handoff_payload(audit_input: AuditInput, state_summary: str) -> AuditInput | Compacta contexto histórico en un checkpoint de relevo validado`
 - `./src/context_auditor/policies.py::PolicyMode(str, Enum) | Modos de gobernanza: AUDIT_ONLY, RECOMMEND, HUMAN_REVIEW, DRY_RUN`
 - `./src/context_auditor/policies.py::PolicyEngine(mode: PolicyMode = PolicyMode.RECOMMEND) -> PolicyEngine | Motor de políticas de filtrado y aprobación`
 - `./src/context_auditor/policies.py::PolicyEngine.process_actions(candidate_actions: List[RecommendedAction]) -> List[RecommendedAction] | Filtra acciones destructivas según modo de política`
-- `./src/context_auditor/policies.py::PolicyEngine.can_execute_compaction(action: RecommendedAction) -> bool | Determina si una acción de compactación puede ejecutarse en el modo actual`
+- `./src/context_auditor/policies.py::PolicyEngine.can_execute_compaction(action: RecommendedAction, operator_confirmed: bool = False) -> bool | Autoriza simulación dry-run o ejecución confirmada según política`
 - `./src/context_auditor/validators.py::get_schema_path(schema_filename: str) -> str | Resuelve ruta canónica a archivos JSON Schema en schemas/`
 - `./src/context_auditor/validators.py::validate_input(data: Dict[str, Any]) -> None | Valida payload contra schemas/audit-input.schema.json | Lanza jsonschema.ValidationError`
 - `./src/context_auditor/validators.py::validate_result(data: Dict[str, Any]) -> None | Valida resultado contra schemas/audit-result.schema.json | Lanza jsonschema.ValidationError`
 - `./src/context_auditor/normalizers/__init__.py::normalize_input(raw_data: Dict[str, Any]) -> AuditInput | Normalizador tolerante de esquemas de entrada a entidad AuditInput`
 - `./src/context_auditor/adapters/base.py::AdapterExecutionError(Exception) | Excepción base tipada para fallos de adaptadores LLM`
+- `./src/context_auditor/adapters/base.py::BaseLLMAdapter(ABC) | Puerto abstracto para evaluadores semánticos`
 - `./src/context_auditor/adapters/base.py::BaseLLMAdapter.evaluate_context(audit_input: AuditInput, signals: Dict[str, Any]) -> Dict[str, Any] | Puerto abstracto para evaluación semántica`
-- `./src/context_auditor/adapters/local_endpoint.py::LocalEndpointAdapter(endpoint_url: str = "http://localhost:11434/v1/chat/completions", model_name: str = "llama3", api_key: Optional[str] = None, timeout: int = 60) -> LocalEndpointAdapter | Adaptador HTTP universal sin dependencias externas`
+- `./src/context_auditor/adapters/local_endpoint.py::LocalEndpointAdapter(base_url: str = "http://localhost:11434/v1", model: str = "qwen2.5:7b", api_key: str = "not-needed", timeout: int = 60) -> LocalEndpointAdapter | Adaptador HTTP universal que añade /chat/completions`
 - `./src/context_auditor/adapters/local_endpoint.py::LocalEndpointAdapter.evaluate_context(audit_input: AuditInput, signals: Dict[str, Any]) -> Dict[str, Any] | Inferencia HTTP vía urllib.request con deserialización robusta`
 - `./src/context_auditor/adapters/antigravity.py::AntigravityAdapter(model: str = "gemini-3.7-flash", effort: Optional[str] = "medium", agy_path: str = "agy.exe", timeout: int = 120) -> AntigravityAdapter | Adaptador local para CLI agy.exe con aislamiento de streams`
-- `./src/context_auditor/adapters/gemini.py::GeminiAdapter(api_key: Optional[str] = None, model_name: str = "gemini-2.5-pro") -> GeminiAdapter | Adaptador remoto para API Google Gemini (o fallback a mock offline)`
-- `./src/context_auditor/auditor.py::ContextAuditor(llm_adapter: Optional[BaseLLMAdapter] = None, policy_mode: PolicyMode = PolicyMode.RECOMMEND) -> ContextAuditor | Fachada del SDK con ruteo L1/L2`
+- `./src/context_auditor/adapters/antigravity.py::AntigravityAdapter.evaluate_context(audit_input: AuditInput, signals: Dict[str, Any]) -> Dict[str, Any] | Invoca agy.exe y normaliza la respuesta o lanza AdapterExecutionError`
+- `./src/context_auditor/adapters/gemini.py::GeminiAdapter(api_key: Optional[str] = None, model_name: str = "gemini-2.5-pro") -> GeminiAdapter | Stub Gemini con fallback mock offline`
+- `./src/context_auditor/adapters/gemini.py::GeminiAdapter.evaluate_context(audit_input: AuditInput, signals: Dict[str, Any]) -> Dict[str, Any] | Devuelve mock sin clave; con clave lanza NotImplementedError`
+- `./src/context_auditor/auditor.py::ContextAuditor(llm_adapter: BaseLLMAdapter, policy_mode: PolicyMode = PolicyMode.RECOMMEND) -> ContextAuditor | Fachada del SDK con ruteo L1/L2`
 - `./src/context_auditor/auditor.py::ContextAuditor.audit(raw_input: Dict[str, Any], task_requires_factual: bool = False, fast_gate_only: bool = False, force_semantic: bool = False) -> AuditResult | Pipeline E2E con bypass seguro de inferencia LLM`
 - `./src/context_auditor/cli.py::resolve_adapter(adapter_name: Optional[str] = None, model: Optional[str] = None, effort: str = "medium", agy_path: str = "agy.exe", endpoint_url: Optional[str] = None) -> BaseLLMAdapter | Resolución entre Antigravity, LocalEndpoint y Gemini`
 - `./src/context_auditor/cli.py::main() -> None | Entry point CLI con flags --fast-gate-only, --force-semantic y --endpoint-url`
+- `./src/context_auditor/interactive.py::Colors | Constantes ANSI usadas por el cockpit`
 - `./src/context_auditor/interactive.py::BenchmarkSession(session_name: Optional[str] = None, initial_model: str = "gemini-3.7-flash", initial_effort: str = "medium") -> BenchmarkSession | Gestor de sesión con persistencia atómica y tracking de prefix hash`
+- `./src/context_auditor/interactive.py::BenchmarkSession.add_message(role: str, content: str, model_used: Optional[str] = None) -> str | Registra turno y telemetría de tokens`
+- `./src/context_auditor/interactive.py::BenchmarkSession.add_document(content: str, source: str = "user_input") -> str | Registra documento de sesión`
+- `./src/context_auditor/interactive.py::BenchmarkSession.add_tool_event(tool_name: str, parameters: Dict[str, Any], result: str) -> str | Registra salida de herramienta`
+- `./src/context_auditor/interactive.py::BenchmarkSession.record_turn_audit(turn_index: int, audit_result: AuditResult, latency_sec: float) -> None | Añade resultado a timeline y persiste snapshot`
+- `./src/context_auditor/interactive.py::BenchmarkSession.build_audit_input() -> AuditInput | Construye entrada canónica con previous_prefix_hash cuando existe`
+- `./src/context_auditor/interactive.py::BenchmarkSession.save_snapshot() -> None | Persiste metadatos, conversación, timeline y resumen mediante reemplazo atómico`
+- `./src/context_auditor/interactive.py::print_banner() -> None | Renderiza cabecera ANSI del cockpit`
 - `./src/context_auditor/interactive.py::InteractiveAuditorCLI() -> InteractiveAuditorCLI | Cockpit de consola a color para Live Stress Test y benchmarking`
+- `./src/context_auditor/interactive.py::InteractiveAuditorCLI.run() -> None | Ejecuta el menú interactivo principal`
+- `./src/context_auditor/interactive.py::InteractiveAuditorCLI.configure_model_menu() -> None | Selecciona modelo y effort`
+- `./src/context_auditor/interactive.py::InteractiveAuditorCLI.run_simulation_menu() -> None | Ejecuta casos JSON de ./examples/`
+- `./src/context_auditor/interactive.py::InteractiveAuditorCLI.run_custom_file_audit() -> None | Audita un archivo JSON indicado por el operador`
+- `./src/context_auditor/interactive.py::InteractiveAuditorCLI.run_live_stress_chat() -> None | Mantiene sesión interactiva y auditoría por turno`
+- `./src/context_auditor/interactive.py::InteractiveAuditorCLI.view_benchmarks_history() -> None | Lista y presenta reportes persistidos`
+- `./src/context_auditor/interactive.py::main() -> None | Entry point del cockpit interactivo`
 - `./scripts/evaluate.py::main() -> None | Runner de evaluación batch sobre dataset/eval_dataset.jsonl`
 
 ### 4.2 Persistencia y Almacenamiento
@@ -392,7 +412,7 @@ known_analysis_limits:
   - Invocación: `agy.exe --model <MODEL> [--effort <EFFORT>] --input-format text --output-format json --dangerously-skip-permissions` `[CONFIRMADO]`.
   - Sanitización: Parsing robusto tolerante a envolturas `{"status": "SUCCESS", "response": ...}`, bloques de código markdown triple backtick y fallback regex `[CONFIRMADO]`.
 - **Contrato HTTP Universal (`LocalEndpointAdapter`):**
-  - Formato JSON estándar de inferencia (OpenAI/vLLM/Ollama): `POST {endpoint_url}` con headers `Content-Type: application/json` y `Authorization: Bearer <KEY>` (opcional) `[CONFIRMADO]`.
+  - Formato JSON estándar de inferencia (OpenAI/vLLM/Ollama): `POST {base_url}/chat/completions` con headers `Content-Type: application/json` y `Authorization: Bearer <KEY>`; el header se envía también con el placeholder por defecto `[CONFIRMADO]`.
 
 ---
 
@@ -401,27 +421,29 @@ known_analysis_limits:
 ### 5.1 Variables de Entorno y Flags CLI
 | Parámetro / Variable | Tipo | Default | Efecto | Sensible |
 |:---|:---:|:---:|:---|:---:|
-| `GEMINI_API_KEY` | Env Var (String) | `None` | Clave de acceso requerida si se utiliza `GeminiAdapter` | **Sí** |
-| `CEA_CONFIG_PATH` | Env Var (Path) | `config/scoring_defaults.yaml` | Ruta alternativa a las ponderaciones de scoring | No |
+| `GEMINI_API_KEY` | Env Var (String) | `None` | Activa la ruta remota aún no implementada de `GeminiAdapter` | **Sí** |
+| `CEA_CONFIG_PATH` | Env Var (Path) | — | Está documentada históricamente, pero `load_scoring_config()` no la lee `[FALTANTE]` | No |
+| `input_file` | Posicional CLI | `None` | Archivo JSON; su ausencia abre el modo interactivo | No |
+| `-i`, `--interactive` | CLI Flag | `False` | Abre el cockpit interactivo | No |
 | `--adapter` | CLI Flag | Auto-detect | Selecciona `antigravity`, `local_endpoint` o `gemini` | No |
-| `--model` | CLI Flag | `gemini-3.7-flash` | Modelo LLM a utilizar para inferencia | No |
+| `--model` | CLI Flag | `None` | Usa el default del adaptador: Antigravity `gemini-3.7-flash`, Gemini `gemini-2.5-pro`, local `qwen2.5:7b` | No |
 | `--effort` | CLI Flag | `medium` | Nivel de esfuerzo de pensamiento (`low`, `medium`, `high`, `max`) | No |
 | `--agy-path` | CLI Flag | `agy.exe` | Ruta al ejecutable de Antigravity CLI | No |
-| `--endpoint-url` | CLI Flag | `http://localhost:11434/v1/chat/completions` | URL del endpoint HTTP para `local_endpoint` | No |
+| `--endpoint-url` | CLI Flag | `http://localhost:11434/v1` | URL base; el adaptador agrega `/chat/completions` | No |
 | `--fast-gate-only` | CLI Flag | `False` | Ejecuta exclusivamente el gate determinista L1 sin inferencia LLM | No |
 | `--force-semantic` | CLI Flag | `False` | Fuerza la fase L2 semántica ignorando veredicto PASS de L1 | No |
 | `--policy` | CLI Flag | `recommend` | Modo de política (`audit_only`, `recommend`, `human_review`, `dry_run`) | No |
 | `--factual` | CLI Flag | `False` | Activa comprobaciones estrictas de evidencia para afirmaciones fácticas | No |
 
 ### 5.2 Dependencias del Sistema
-- Runtime: Python >= 3.9 (verificado en Python 3.12.10 sobre Windows 11) `[CONFIRMADO]`.
+- Runtime declarado: Python >= 3.9 `[CONFIRMADO]`. Revalidación local ejecutada con Python 3.11.5 y Pydantic 2.14.1 aislado; el `.venv` del repositorio apunta a un runtime Microsoft Store inaccesible `[CONFIRMADO]`.
 - Dependencias de producción (`./pyproject.toml`):
   - `pydantic>=2.0.0`
   - `jsonschema>=4.0.0`
   - `pyyaml>=6.0`
 - Dependencias de desarrollo:
   - `pytest>=7.0.0`
-- Zero Dependencias Externas de Red: `urllib.request` y `urllib.error` (Standard Library) para inferencia HTTP `[CONFIRMADO]`.
+- Zero SDK HTTP adicional para el endpoint local: `urllib.request` y `urllib.error` pertenecen a la librería estándar; la inferencia sí requiere conectividad al endpoint configurado `[CONFIRMADO]`.
 - Dependencia local opcional para inferencia offline:
   - `agy.exe` instalado en el PATH o especificado vía `--agy-path` `[CONFIRMADO]`.
 
@@ -430,19 +452,19 @@ known_analysis_limits:
 ## 6. PRUEBAS, CI/CD, DESPLIEGUE Y OPERACIÓN
 
 ### 6.1 Estrategia de Pruebas Automatizadas
-`[CONFIRMADO]` Suite de **61 pruebas automatizadas** ejecutadas y aprobadas al 100% con `pytest` en 5.44 segundos:
-- `./tests/unit/test_signals.py` (11 tests):
+`[CONFIRMADO]` La suite contiene **61 pruebas automatizadas**. En la revalidación del `2026-10-25`, 59 pasaron y 2 E2E fallaron por acoplamiento al ejecutable `python` del host con Pydantic v1; los dos comandos CLI equivalentes pasaron al ejecutarse directamente con Pydantic v2. Por tanto, 61/61 queda `[NO VERIFICADO]` en este snapshot:
+- `./tests/unit/test_signals.py` (13 tests):
   - Estimación de tokens, conteo de mensajes, duplicación exacta de documentos y drift de tools.
   - Latencia determinista L1 (<15ms sobre 512 KB con `zlib` level=1).
   - Cálculo formal de NCD y pre-filtro selectivo de longitud.
   - Sesgo posicional Lost-in-the-Middle en `p=0.5` con directivas restrictivas.
   - Estabilidad y volatilidad de prefijo con y sin hash inter-turno previo.
-- `./tests/unit/test_scoring.py` (10 tests):
+- `./tests/unit/test_scoring.py` (9 tests):
   - Cuantización a enums del JSON Schema (`[0, 25, 50, 75, 100]`).
   - Síntesis de dimensiones L1 desde señales deterministas.
   - Veredictos del gate L1 (`PASS`, `FORCE_L2_AUDIT`, `REMEDIATE_FIRST`).
   - Cálculo ponderado de IRC y evaluación de 5 reglas de override crítico.
-- `./tests/unit/test_compactor.py` (5 tests):
+- `./tests/unit/test_compactor.py` (4 tests):
   - Poda inmutable de herramientas antiguas (`prune_stale_tools`).
   - Deduplicación de documentos inyectados (`deduplicate_documents`).
   - Re-anclaje de instrucciones al fondo (`reanchor_instructions`).
@@ -456,18 +478,18 @@ known_analysis_limits:
 - `./tests/unit/test_policies.py` (4 tests):
   - Modos de política `audit_only`, `recommend`, `human_review` y `dry_run`.
   - Verificación de permisos de compactación (`can_execute_compaction`).
-- `./tests/unit/test_antigravity_adapter.py` (9 tests):
+- `./tests/unit/test_antigravity_adapter.py` (10 tests):
   - Invocación local vía `agy.exe`, captura aislada de `stderr` y manejo de timeouts.
-- `./tests/unit/test_interactive_session.py` (4 tests):
+- `./tests/unit/test_interactive_session.py` (3 tests):
   - Tracking acumulativo, telemetría de tokens, hash tracking y persistencia atómica.
-- `./tests/unit/test_validators.py` (6 tests):
+- `./tests/unit/test_validators.py` (8 tests):
   - Validación de esquemas `audit-input` y `audit-result` (incluyendo `l1_verdict` y sub-métricas).
 - `./tests/unit/test_normalizers.py` (2 tests): Normalización de estructuras de entrada.
-- `./tests/e2e/test_cli.py` (6 tests): CLI end-to-end con adaptadores, flags rápidas y fallbacks.
+- `./tests/e2e/test_cli.py` (4 tests): CLI end-to-end, archivo inválido, fast gate y presencia de archivos de gobernanza.
 
 ### 6.2 Automatización CI/CD y Empaquetado
 - `[CONFIRMADO]` Manifiesto de empaquetado `./pyproject.toml` configurado con build-backend de setuptools y entry point `context-auditor = "src.context_auditor.cli:main"`.
-- `[CONFIRMADO]` Pipeline de integración continua en GitHub Actions (`./.github/workflows/ci.yml`) ejecutando matrix test sobre Python 3.10, 3.11 y 3.12 en entornos Ubuntu.
+- `[CONFIRMADO]` Pipeline de integración continua en GitHub Actions (`./.github/workflows/ci.yml`) ejecutando una matriz de 8 combinaciones: Ubuntu y Windows con Python 3.9, 3.10, 3.11 y 3.12.
 - `[CONFIRMADO]` Suite de evaluación batch por lotes (`./scripts/evaluate.py`) verificada con 5/5 casos exitosos.
 
 ---
@@ -478,16 +500,34 @@ known_analysis_limits:
 1. **Resolución del Bootloader Canónico (`AGENTS.md`):**
    - El vector de tensión histórico por ausencia de `AGENTS.md` en la raíz ha sido **resuelto** en v3.1 mediante la creación física de `./AGENTS.md`, alineando el bootloader con `./.context/tree.json` `[CONFIRMADO]`.
 2. **Soporte Multiplataforma para Launchers:**
-   - La exclusividad de Windows PowerShell ha sido **resuelta** con la incorporación de `./run_audit.sh` (POSIX Bash) con paridad completa de parámetros respecto a `./run_audit.ps1` `[CONFIRMADO]`.
+   - Existe `./run_audit.sh` junto con `./run_audit.ps1` `[CONFIRMADO]`, pero no hay paridad operacional completa: el launcher POSIX detecta `agy` y después el adaptador conserva por defecto `agy.exe`; además exporta `PYTHONPATH=./src` mientras invoca `src.context_auditor.cli`, combinación dependiente del directorio de trabajo `[CONFIRMADO]`.
 3. **Desacoplamiento de Inferencia Local:**
    - La dependencia exclusiva de `agy.exe` ha sido **resuelta** mediante `LocalEndpointAdapter`, permitiendo conectar cualquier servidor local OpenAI-compatible (Ollama, vLLM, LMStudio) vía HTTP sin SDKs de terceros `[CONFIRMADO]`.
 4. **Violación de Convenciones de Nombres y Case Sensitivity:**
    - Coexisten carpetas con mayúsculas iniciales y espacios: `Tools/`, `artifacts/Task del agente/` y `artifacts/Fases/`. En entornos Linux estrictos o scripts de build automatizados, esto puede inducir fallos de resolución sensible a mayúsculas/minúsculas `[CONFIRMADO]`.
 5. **Presupuesto de Latencia L1 en Cargas Extremas (>2 MB):**
-   - Aunque `zlib` level=1 ejecuta en $\approx 1.5\text{ ms}$ en payloads de 512 KB, cargas que superen los 2 MB (más de 500k tokens) se aproximarán al umbral crítico de 15 ms si no se utiliza muestreo por chunks en la compresión `[INFERIDO]`.
+   - Cargas superiores a 2 MB incrementarán el coste de compresión y recorridos lineales; no existe benchmark versionado ni muestreo por chunks para caracterizar ese régimen `[INFERIDO]`.
+6. **Incumplimiento reproducible de `[INV-05]` en el gate integrado:**
+   - Sobre 501,600 bytes y 20 repeticiones, `extract_deterministic_signals()` midió 5.699-9.038 ms, mientras `extract_deterministic_signals()` + carga de configuración + `compute_l1_gate()` midió 15.879-29.356 ms `[CONFIRMADO]`. `compute_l1_gate()` llama a `compute_irc()`, que vuelve a cargar `./config/scoring_defaults.yaml`, duplicando I/O en la ruta caliente `[CONFIRMADO]`. La prueba existente mide solo extracción de señales, no el gate completo exigido por `AGENTS.md` `[CONFIRMADO]`.
+7. **Deriva de topología MetricsThinking:**
+   - `./.context/tree.json` declara como `key_files` `MetricsThinking.md` y `MetricsThinking.json` bajo `./artifacts/plans/metricsthinking/`, pero los artefactos reales están en `./artifacts/`; el nodo apuntado contiene únicamente `.context.yaml` `[CONFIRMADO]`.
+8. **Acoplamiento E2E al runtime global:**
+   - `./tests/e2e/test_cli.py` invoca literalmente `python` y reemplaza `PYTHONPATH` por la raíz del repositorio. En el host auditado esto resolvió Pydantic v1 y produjo 2 fallos por ausencia de `model_dump`, aunque los comandos equivalentes pasaron con Pydantic v2 `[CONFIRMADO]`. El `.venv` local contiene solo `pip` y referencia una instalación de Microsoft Store inaccesible `[CONFIRMADO]`.
+9. **Rutas de control declaradas pero no implementadas completamente:**
+   - `GateRoute.CIRCUIT_BREAKER_HALT` existe en modelo y esquema, pero ninguna rama de `compute_l1_gate()` lo retorna `[FALTANTE]`. `REMEDIATE_FIRST` tampoco ejecuta compactación dentro de `ContextAuditor`; sin `fast_gate_only`, continúa hacia L2 `[CONFIRMADO]`. Las constantes de Handoff/Fork/Prune existen, pero no hay un gobernador automático que las dispare `[FALTANTE]`.
+10. **Adaptador Gemini incompleto:**
+   - Sin `GEMINI_API_KEY`, `GeminiAdapter` devuelve evaluación mock; con credencial, lanza `NotImplementedError`. La documentación que lo presenta como adaptador remoto operativo excede la implementación física `[CONFIRMADO]`.
+11. **Métricas documentales no reproducibles desde la suite:**
+   - Las cifras de tasa de bypass, memoria pico, reducción de tokens y aceleración publicadas en `./README.md` y `./README_ES.md` no tienen harness o resultados versionados que permitan reproducirlas en el árbol actual `[NO VERIFICADO]`.
+12. **Launchers con fallback declarado pero no efectivo:**
+   - `./run_audit.ps1` avisa que usará un adaptador remoto si no encuentra `agy.exe`, pero para auditoría de archivo fuerza `--adapter antigravity`; en ese escenario termina en `AdapterExecutionError` en vez de aplicar fallback `[CONFIRMADO]`.
+13. **Bypass explícito de permisos en subprocess:**
+   - `AntigravityAdapter` añade siempre `--dangerously-skip-permissions` al comando `agy.exe`. Esto amplía la superficie de ejecución del proceso externo y exige aislamiento operacional; no existe flag de configuración para desactivarlo `[CONFIRMADO]`.
+14. **Validación JSON Schema no completamente cerrada:**
+   - Los esquemas no fijan `additionalProperties: false` y `jsonschema.validate()` se invoca sin `FormatChecker`; por ello propiedades adicionales y formatos `date-time` inválidos pueden atravesar la capa JSON Schema `[CONFIRMADO]`.
 
 ### 7.2 Modos de Falla Conocidos y Recuperación
-1. **Payload masivo sin LLM disponible:** El usuario puede ejecutar el CLI con `--fast-gate-only` para auditar salud contextual en sub-15ms sin requerir API keys ni binarios externos `[CONFIRMADO]`.
+1. **Payload sin LLM disponible:** El usuario puede ejecutar el CLI con `--fast-gate-only` sin requerir API keys ni binarios externos `[CONFIRMADO]`; la latencia sub-15ms no está garantizada para el gate integrado `[CONFIRMADO]`.
 2. **Falla en Endpoint HTTP local:** `LocalEndpointAdapter` captura errores de conexión (`URLError`, `HTTPError`) y emite `AdapterExecutionError` con diagnóstico accionable sin corromper el pipeline `[CONFIRMADO]`.
 3. **Inconsistencia de tipos en mensajes compactados:** `ContextCompactor` aplica `exclude_none=True` en la serialización para garantizar total conformidad con `audit-input.schema.json` `[CONFIRMADO]`.
 4. **Violación de Contrato JSON Schema:** `validators.py` intercepta discrepancias antes del cálculo de scoring y durante la emisión de resultados `[CONFIRMADO]`.
@@ -503,9 +543,10 @@ known_analysis_limits:
 ### 8.2 Manejo de Autenticación y Autorización
 - Inferencia remota: Las credenciales son leídas exclusivamente desde el entorno del sistema (`os.environ.get("GEMINI_API_KEY")`) `[CONFIRMADO]`.
 - Inferencia local: `AntigravityAdapter` delega permisos a la sesión del CLI `agy.exe`. `LocalEndpointAdapter` permite enviar Authorization headers parametrizados sin persistir secretos en disco `[CONFIRMADO]`.
+- Riesgo operacional: `AntigravityAdapter` ejecuta `agy.exe` con `--dangerously-skip-permissions`; debe tratarse como una frontera privilegiada y no como ejecución zero-trust intrínseca `[CONFIRMADO]`.
 
 ### 8.3 Privacidad de Datos y Control de Acciones
-- **Aislamiento Local:** La combinación de L1 Fast Gate determinista y `LocalEndpointAdapter` permite auditar conversaciones de alta confidencialidad con zero fuga de datos hacia nubes públicas `[CONFIRMADO]`.
+- **Aislamiento Local:** L1 no invoca un LLM y `LocalEndpointAdapter` puede mantener el payload dentro de infraestructura controlada si `base_url` apunta realmente a un servicio local; la propiedad depende del despliegue `[CONFIRMADO]`.
 - **Inmutabilidad de Contexto:** `ContextCompactor` opera sobre copias profundas sin efectos colaterales; las mutaciones requieren ejecución explícita y aprobación gobernada por `PolicyEngine` `[CONFIRMADO]`.
 
 ---
@@ -513,21 +554,27 @@ known_analysis_limits:
 ## 9. ESTADO REAL, DEUDA TÉCNICA Y DECISIONES (ADRs)
 
 ### 9.1 Nivel de Madurez y Métricas de Auditoría
-- **Score MetricsThinking™ (LLMOps Profile v3.0):** **`85.0%`** — Estado: 🟢 **Producción / Madurez Alta** `[CONFIRMADO]`.
+- **Score MetricsThinking™ (LLMOps Profile v3.0):** **`78.75%`** — Estado: **Madurez Avanzada / Pre-producción** `[CONFIRMADO]` según `./artifacts/MetricsThinking.md` y `./artifacts/MetricsThinking.json`.
   - M01 (Definición GenAI): 100.0% 🟢
   - M02 (Arquitectura Contexto/Prompts): 100.0% 🟢
-  - M03 (Guardrails & Seguridad): 83.3% 🟢
+  - M03 (Guardrails & Seguridad): 66.7% 🔵
   - M04 (Versionado Prompts & Hiperparámetros): 100.0% 🟢
-  - M05 (Motor Orquestación): 90.0% 🟢
-  - M06 (Adaptadores & Serialización): 85.0% 🟢
-  - M07 (Suites Evaluación GenAI): 75.0% 🔵
-  - M08 (Cockpits Observabilidad & CLI): 80.0% 🟢
-  - M09 (CI/CD Quality Gates): 85.0% 🟢
+  - M05 (Motor Orquestación): 75.0% 🔵
+  - M06 (Adaptadores & Serialización): 100.0% 🟢
+  - M07 (Suites Evaluación GenAI): 33.3% 🔵
+  - M08 (Cockpits Observabilidad & CLI): 33.3% 🔵
+  - M09 (CI/CD Quality Gates): 100.0% 🟢
   - M10 (Memoria Técnica & Context Mastery): 100.0% 🟢
 
 ### 9.2 Deuda Técnica y Stubs Pendientes
 - `[FALTANTE]` M07-C03: Pruebas de estrés de concurrencia multi-hilo para `ContextAuditor` bajo alta carga de requests simultáneos.
 - `[FALTANTE]` M08-C01: Dashboard gráfico web en `src/dashboards/` para visualización de series temporales de degradación contextual.
+- `[FALTANTE]` Satisfacer y probar `[INV-05]` sobre el gate completo, evitando la doble carga de configuración en la ruta caliente.
+- `[FALTANTE]` Hacer herméticas las pruebas E2E respecto al intérprete y reconstruir `./.venv` con Pydantic v2.
+- `[FALTANTE]` Implementar la llamada remota real de `GeminiAdapter` o reclasificarlo explícitamente como stub/mock.
+- `[FALTANTE]` Alinear los `key_files` de MetricsThinking en `./.context/tree.json` con su ubicación física.
+- `[FALTANTE]` Corregir resolución de módulo/binario y fallback en ambos launchers; hacer configurable la omisión de permisos de `agy.exe`.
+- `[FALTANTE]` Cerrar los esquemas cuando corresponda y activar validación explícita de formatos temporales.
 - `[FALTANTE]` Normalización de nombres de directorios a minúsculas (`Tools/` -> `tools/`, `artifacts/Fases/` -> `artifacts/fases/`).
 
 ### 9.3 Registro de Decisiones de Arquitectura (ADRs)
@@ -537,7 +584,7 @@ known_analysis_limits:
 - `[ADR-004]` **Reglas de Sobrescritura (Overrides):** Priorización de reglas deterministas sobre el puntaje ponderado promedio ante conflictos críticos o coberturas de evidencia insuficientes. Justificación: previene falsos negativos críticos.
 - `[ADR-005]` **Modos de Gobernanza en Políticas:** Separación de modos `audit_only`, `recommend`, `human_review` y `dry_run` en `PolicyEngine`. Justificación: previene acciones destructivas sin aprobación explícita.
 - `[ADR-006]` **Gobernanza Contextual iDirectory:** Integración de mapa de contexto topológico (`.context/tree.json`) y balizas por carpeta (`.context.yaml`). Justificación: optimiza en un 95% el consumo de tokens agéntico.
-- `[ADR-007]` **Pipeline de Evaluación en Dos Fases (L1 Fast Gate & L2 Router):** Ejecución determinista en $\le 15\text{ ms}$ de L1 como filtro previo obligatorio. Si `route == PASS`, se emite `AuditResult` sin inferencia LLM, reduciendo costes y latencia a cero en la mayoría de turnos.
+- `[ADR-007]` **Pipeline de Evaluación en Dos Fases (L1 Fast Gate & L2 Router):** L1 es el filtro previo obligatorio con objetivo $\le 15\text{ ms}$. Si `route == PASS`, se emite `AuditResult` sin inferencia LLM; la conformidad temporal integrada está pendiente de remediación y validación reproducible.
 - `[ADR-008]` **Compactación Inmutable y Session Lifecycle Gates:** Creación de `ContextCompactor` con semántica de funciones puras (`model_copy(deep=True)`) y verificación bidireccional contra `audit-input.schema.json`.
 - `[ADR-009]` **Adaptador HTTP Universal Zero-Dependency:** Implementación de `LocalEndpointAdapter` utilizando exclusivamente la librería estándar (`urllib.request`) para garantizar soporte universal de endpoints locales (Ollama, vLLM) sin agregar dependencias pesadas a `pyproject.toml`.
 
@@ -561,7 +608,7 @@ known_analysis_limits:
 - **Session Lifecycle Gates:** Disparadores de acción de ciclo de vida (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`).
 
 ### 10.3 Checklist de Verificación Previa a Commit
-- [ ] Ejecutar la suite completa: `python -m pytest -v` (61/61 tests PASSED).
+- [ ] Ejecutar la suite completa en un entorno hermético Pydantic v2: `python -m pytest -v` (objetivo 61/61; revalidación actual 59 PASS + 2 E2E dependientes del host).
 - [ ] Verificar evaluación por lotes: `python scripts/evaluate.py` (5/5 cases OK).
 - [ ] Validar CLI L1 Fast Gate: `python -m src.context_auditor.cli examples/healthy-conversation.json --fast-gate-only`.
 - [ ] Confirmar que no existan credenciales hardcodeadas en ningún archivo.
