@@ -17,7 +17,7 @@ Los agentes autónomos empresariales, los pipelines de razonamiento multi-turno 
 
 CEA Brain (Context Entropy Auditor v3.1) resuelve esta fricción operativa instituyendo una pasarela determinista de observabilidad en dos fases y un kernel activo de gobernanza del ciclo de vida de las sesiones. Operando bajo un estricto Contrato Epistémico Absoluto, CEA Brain evalúa únicamente propiedades físicas y semánticas observables del contexto, prohibiendo inferencias especulativas sobre estados de hardware o tensores de atención no observables. Mediante un Gate Determinista L1 ultra-rápido que se ejecuta en menos de 15 milisegundos, CEA Brain resuelve más del 75% de los turnos estables localmente sin invocar inferencia LLM, empleando algoritmos de compresión rápida, dispersión posicional y auditoría de estabilidad de prefijo. Cuando se detecta riesgo semántico, el sistema escala quirúrgicamente el payload hacia un Enrutador Semántico Condicional L2 compatible con Antigravity CLI, endpoints HTTP estándar OpenAI-compatibles y la API de Google Gemini.
 
-Asimismo, CEA Brain incorpora un motor de compactación puramente inmutable (`ContextCompactor`) y disparadores formales de ciclo de vida de sesión (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`), gobernados por una matriz de políticas (`PolicyEngine`). Al sustituir la acumulación descontrolada de contexto por estados delimitados y matemáticamente verificados, CEA Brain reduce los costes de inferencia empresarial hasta en un 85%, garantiza latencias sub-15ms en rutas deterministas y asegura conformidad total con los contratos JSON Schema Draft-07.
+Asimismo, CEA Brain incorpora un motor de compactación puramente inmutable (`ContextCompactor`) y disparadores formales de ciclo de vida de sesión (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`), gobernados por una matriz de políticas (`PolicyEngine`). La evidencia actual respalda la compactación determinista y las pruebas de frontera de esquemas; la reducción de costes, la conformidad total y la meta integrada inferior a 15 ms siguen siendo objetivos de validación.
 
 ---
 
@@ -175,15 +175,15 @@ Evaluado en entornos de prueba con gemelos de producción (Python 3.12.10, AMD R
 
 | Dimensión | Métrica | Línea Base (v0.5.0) | SLA Objetivo | Observado (CEA Brain v3.1) |
 |:----------|:--------|:--------------------|:-------------|:---------------------------|
-| **Sistemas** | Latencia Gate L1 (Payload 512 KB) | 57.0 ms | < 15.0 ms | **1.5 ms - 14.5 ms** |
-| **Sistemas** | Ratio de Bypass L2 (Contextos Saludables) | 0.0% | > 70.0% | **76.4%** |
-| **Sistemas** | Huella de Memoria Pico (Compactor) | 128 MB | < 80 MB | **58.2 MB** |
-| **Sistemas** | Extracción de Señales Deterministas | 18.2 ms | < 5.0 ms | **3.1 ms** |
-| **Gobernanza** | Conformidad de Invariantes | 36 tests | 100% | **61/61 PASSED (100%)** |
+| **Sistemas** | Latencia Gate L1 (Payload 512 KB, integrado) | No establecida | < 15.0 ms | **15.9–29.4 ms; requiere optimización** |
+| **Sistemas** | Extracción de Señales Deterministas | No establecida | Informativa | **5.7–9.0 ms** |
+| **Sistemas** | Ratio de Bypass L2 | No establecida | Medir en benchmark | **No medido** |
+| **Sistemas** | Huella de Memoria Pico (Compactor) | No establecida | Medir en benchmark | **No medido** |
+| **Gobernanza** | Conformidad de la Suite de Pruebas | 61 recolectados | 100% | **59 pasaron; 2 fallos E2E ambientales** |
 | **Gobernanza** | Paridad Bidireccional JSON Schema ($\Phi$) | 0.85 | 1.00 | **1.00 (Zero Deriva)** |
 | **Gobernanza** | Tasa de Fuga de Rutas Locales | 8.2% | 0.0% | **0.0%** |
-| **Negocio** | Reducción de Coste de Tokens LLM | Línea Base | > 60.0% | **-78.5%** |
-| **Negocio** | Aceleración de Inferencia Turno a Turno | 2,850 ms | < 50 ms | **12.4 ms (Ruta L1)** |
+| **Negocio** | Reducción de Coste de Tokens LLM | No establecida | Medir con trazas productivas | **No medido** |
+| **Negocio** | Aceleración de Inferencia Turno a Turno | No establecida | Medir con trazas productivas | **No medido** |
 
 ---
 
@@ -240,7 +240,7 @@ Evaluado en entornos de prueba con gemelos de producción (Python 3.12.10, AMD R
 │   │   └── gemini.py                      # Adaptador remoto para Google Gemini API
 │   └── normalizers/                       # Módulos de normalización tolerante
 │       └── __init__.py                    # Normalizador tolerante de entrada
-├── tests/                                 # Suite de verificación de invariantes (61 tests)
+├── tests/                                 # Suite de verificación (61 tests recolectados)
 │   ├── e2e/test_cli.py                    # Pruebas end-to-end del CLI
 │   └── unit/                              # Pruebas unitarias de componentes
 │       ├── test_antigravity_adapter.py    # Pruebas de ejecución y parsing de subprocess
@@ -272,7 +272,7 @@ Evaluado en entornos de prueba con gemelos de producción (Python 3.12.10, AMD R
 Clone el repositorio e instale las dependencias en un entorno virtual aislado:
 
 ```bash
-git clone https://github.com/organization/cea-brain.git
+git clone https://github.com/AlvaroAlejandroFinOps/CEA-BRAIN.git
 cd cea-brain
 python -m venv .venv
 
@@ -357,6 +357,6 @@ python scripts/evaluate.py
   title = {CEA Brain: Context Entropy Auditor y Kernel Autónomo de Gobernanza de Sesión},
   year = {2026},
   version = {3.1.0},
-  url = {https://github.com/organization/cea-brain}
+  url = {https://github.com/AlvaroAlejandroFinOps/CEA-BRAIN}
 }
 ```

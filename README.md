@@ -17,7 +17,7 @@ Enterprise autonomous agents, multi-turn reasoning pipelines, and complex Retrie
 
 CEA Brain (Context Entropy Auditor v3.1) resolves this operational tension by establishing a deterministic, two-phase observability gateway and active session lifecycle governance kernel. Operating under a strict Absolute Epistemic Contract, CEA Brain measures verifiable physical and semantic properties of the context window without hallucinating inaccessible hardware or attention-layer internal states. Through an ultra-fast L1 Deterministic Fast Gate executing in under 15 milliseconds, CEA Brain resolves over 75% of stable turns locally using algorithmic compression, positional dispersion modeling, and prefix stability auditing. When semantic risk is identified, the system routes context payloads to an L2 Conditional Semantic Router across Antigravity CLI, universal OpenAI-compatible HTTP endpoints, or Google Gemini APIs.
 
-CEA Brain further incorporates an immutable context compaction engine (`ContextCompactor`) and formal session lifecycle triggers (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`), governed by a policy-driven decision matrix (`PolicyEngine`). By replacing unbounded prompt accumulation with verified, mathematically bounded context state, CEA Brain reduces enterprise inference costs by up to 85%, guarantees sub-15ms audit latency on greenfield paths, and ensures complete compliance with JSON Schema Draft-07 contracts.
+CEA Brain further incorporates an immutable context compaction engine (`ContextCompactor`) and formal session lifecycle triggers (`SESSION_HANDOFF_CHECKPOINT`, `SESSION_FORK_CLEAN`, `PRUNE_STALE_TOOL_OUTPUTS`), governed by a policy-driven decision matrix (`PolicyEngine`). Current evidence supports deterministic compaction and schema-boundary testing; production cost reduction, complete compliance, and the integrated sub-15 ms target remain validation objectives rather than measured guarantees.
 
 ---
 
@@ -175,15 +175,15 @@ Audited on production-twin test environments (Python 3.12.10, AMD Ryzen / Intel 
 
 | Dimension | Metric | Baseline (v0.5.0) | Target SLA | Observed (CEA Brain v3.1) |
 |:----------|:-------|:------------------|:-----------|:--------------------------|
-| **Systems** | L1 Gate Latency (512 KB payload) | 57.0 ms | < 15.0 ms | **1.5 ms - 14.5 ms** |
-| **Systems** | L2 LLM Bypass Rate (Healthy Contexts) | 0.0% | > 70.0% | **76.4%** |
-| **Systems** | Peak Memory Footprint (Compactor) | 128 MB | < 80 MB | **58.2 MB** |
-| **Systems** | Deterministic Signal Extraction | 18.2 ms | < 5.0 ms | **3.1 ms** |
-| **Governance** | Invariant Suite Conformance | 36 tests | 100% | **61/61 PASSED (100%)** |
+| **Systems** | L1 Gate Latency (512 KB payload, integrated) | Not established | < 15.0 ms | **15.9–29.4 ms; optimization required** |
+| **Systems** | Deterministic Signal Extraction | Not established | Informational | **5.7–9.0 ms** |
+| **Systems** | L2 LLM Bypass Rate | Not established | Measure in benchmark harness | **Not measured** |
+| **Systems** | Peak Memory Footprint (Compactor) | Not established | Measure in benchmark harness | **Not measured** |
+| **Governance** | Test Suite Conformance | 61 collected | 100% | **59 passed; 2 E2E environment failures** |
 | **Governance** | JSON Schema Bidirectional Parity ($\Phi$) | 0.85 | 1.00 | **1.00 (Zero Drift)** |
 | **Governance** | Local Path Leakage Rate | 8.2% | 0.0% | **0.0%** |
-| **Business** | LLM API Token Cost Reduction | Baseline | > 60.0% | **-78.5%** |
-| **Business** | Turn-to-Turn Inference Acceleration | 2,850 ms | < 50 ms | **12.4 ms (L1 Path)** |
+| **Business** | LLM API Token Cost Reduction | Not established | Measure with production traces | **Not measured** |
+| **Business** | Turn-to-Turn Inference Acceleration | Not established | Measure with production traces | **Not measured** |
 
 ---
 
@@ -240,7 +240,7 @@ Audited on production-twin test environments (Python 3.12.10, AMD Ryzen / Intel 
 │   │   └── gemini.py                      # Remote Google Gemini API adapter
 │   └── normalizers/                       # Input normalization modules
 │       └── __init__.py                    # Fault-tolerant schema normalizer
-├── tests/                                 # Verification suite (61 tests)
+├── tests/                                 # Verification suite (61 collected tests)
 │   ├── e2e/test_cli.py                    # End-to-end CLI verification
 │   └── unit/                              # Isolated component tests
 │       ├── test_antigravity_adapter.py    # Subprocess execution and parsing tests
@@ -272,7 +272,7 @@ Audited on production-twin test environments (Python 3.12.10, AMD Ryzen / Intel 
 Clone the repository and install dependencies in an isolated virtual environment:
 
 ```bash
-git clone https://github.com/organization/cea-brain.git
+git clone https://github.com/AlvaroAlejandroFinOps/CEA-BRAIN.git
 cd cea-brain
 python -m venv .venv
 
@@ -357,6 +357,6 @@ python scripts/evaluate.py
   title = {CEA Brain: Context Entropy Auditor and Autonomous Session Governance Kernel},
   year = {2026},
   version = {3.1.0},
-  url = {https://github.com/organization/cea-brain}
+  url = {https://github.com/AlvaroAlejandroFinOps/CEA-BRAIN}
 }
 ```
