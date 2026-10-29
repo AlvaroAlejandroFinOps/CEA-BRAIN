@@ -1,0 +1,23 @@
+version: 1.0
+directory: src/context_auditor
+role: namespace
+purpose: Motor central del Context Entropy Auditor (L1 Determinista, L2 Semántico, Compactor y Scoring).
+relevance: critical
+crawl: true
+read_priority: p1
+seed_reference: optional
+token_density: dense
+instructions: Módulo core de auditoría de entropía de contexto. Prohibido importar SDKs remotos en scoring, signals o compactor (INV-01).
+key_files:
+  - "auditor.py: ContextAuditor(class) orquestador de dos fases L1/L2"
+  - "signals.py: extract_deterministic_signals(audit_input: AuditInput) -> Dict[str, Any]"
+  - "scoring.py: compute_l1_gate(signals: Dict, config: Dict) -> L1GateVerdict"
+  - "compactor.py: ContextCompactor(class) poda pura de contexto sin mutación in-place"
+  - "models.py: AuditInput(class), AuditResult(class), L1GateVerdict(class)"
+  - "validators.py: validate_input(data: Dict), validate_result(data: Dict)"
+imports_from:
+  - schemas
+  - config
+exported_to:
+  - tests/unit
+  - tests/e2e

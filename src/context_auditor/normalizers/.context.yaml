@@ -1,0 +1,16 @@
+version: 1.0
+directory: src/context_auditor/normalizers
+role: namespace
+purpose: Normalización y saneamiento de payloads de contexto heterogéneos hacia el esquema canónico AuditInput.
+relevance: high
+crawl: true
+read_priority: p2
+seed_reference: optional
+token_density: sparse
+instructions: Transforma formatos y payloads crudos hacia modelos canónicos AuditInput asegurando tipado estricto.
+key_files:
+  - "__init__.py: normalize_input(raw_data: Dict[str, Any]) -> AuditInput"
+imports_from:
+  - src/context_auditor
+exported_to:
+  - src/context_auditor/cli.py

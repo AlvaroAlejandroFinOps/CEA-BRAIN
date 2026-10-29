@@ -1,0 +1,12 @@
+version: 1.0
+directory: artifacts/Fases/Inc2_Esquemas_Modelos
+role: namespace
+purpose: Subdominio inc2_esquemas_modelos bajo artifacts/fases/.
+relevance: medium
+crawl: true
+read_priority: p2
+seed_reference: optional
+tier1_preload: false
+inherited: true
+token_density: sparse
+instructions: Hereda directivas de artifacts/fases/.

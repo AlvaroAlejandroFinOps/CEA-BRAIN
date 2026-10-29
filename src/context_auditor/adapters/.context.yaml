@@ -1,0 +1,20 @@
+version: 1.0
+directory: src/context_auditor/adapters
+role: namespace
+purpose: Adaptadores de inferencia remota y local para la evaluación semántica L2 del Context Entropy Auditor.
+relevance: high
+crawl: true
+read_priority: p2
+seed_reference: optional
+token_density: medium
+instructions: Contiene adaptadores LLM para L2. Aislar dependencias externas y respetar BaseLLMAdapter.
+key_files:
+  - "base.py: BaseLLMAdapter(class), AdapterExecutionError(class)"
+  - "antigravity.py: AntigravityAdapter(class) integración via agy.exe"
+  - "local_endpoint.py: LocalEndpointAdapter(class) Ollama/vLLM HTTP"
+  - "gemini.py: GeminiAdapter(class) adaptador Google GenAI"
+imports_from:
+  - src/context_auditor
+exported_to:
+  - src/context_auditor/cli.py
+  - src/context_auditor/auditor.py

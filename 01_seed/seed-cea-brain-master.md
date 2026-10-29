@@ -8,6 +8,7 @@
 > 3. **Estado de Avance Real:** Los componentes etiquetados como `[FALTANTE]` reflejan el trabajo en progreso (WIP) real del proyecto, no defectos de este documento.
 
 ## Seed Changelog
+- `2026-10-26`: `[CONFIRMADO]` Delta-seeding por actualización documental en `./README.md` y `./README_ES.md`: se eliminaron métricas de bypass, ahorro, memoria y latencia no reproducidas; se registró la medición integrada L1 de 15.9–29.4 ms, extracción de señales de 5.7–9.0 ms, suite actual de 59 PASS + 2 fallos E2E ambientales y la URL canónica del repositorio. Se preservó la estructura bilingüe Enterprise Paper-Grade y se validó ausencia de rutas absolutas, emojis y errores de formato.
 - `2026-10-25`: `[CONFIRMADO]` Delta-seeding contra `716e8fa`: metadatos y firmas AST resincronizados con el árbol físico; corregidos contratos de `ContextCompactor`, `PolicyEngine`, `LocalEndpointAdapter`, `ContextAuditor` y CLI. La fuente canónica MetricsThinking™ permanece en 78.75% (Madurez Avanzada / Pre-producción). La evaluación batch ejecutó 5/5 casos; la suite recolectó 61 pruebas y obtuvo 59 PASS + 2 fallos E2E dependientes del ejecutable `python` del host, mientras los dos comandos CLI equivalentes pasaron con Pydantic v2. Benchmark repetido sobre 501,600 bytes: extracción de señales 5.699-9.038 ms, pero gate integrado 15.879-29.356 ms, dejando `[INV-05]` incumplida en el camino medido. Se documentaron además la baliza MetricsThinking desalineada, el `GeminiAdapter` remoto aún stub, el route `circuit_breaker_halt` no emitido y la ausencia del validador opcional de cobertura del seed.
 - `2026-10-22`: `[DECLARADO]` Registro histórico de la reingeniería v3.1 vía `/ultra-thinking` y `/seedMaster`: pipeline L1/L2, `ContextCompactor`, primitivas de ciclo de vida, `LocalEndpointAdapter`, `./AGENTS.md`, `./run_audit.sh` y CI. Ese registro reportó 61/61 pruebas en 5.44s y MetricsThinking™ 78.75%; la revalidación actual se detalla en la entrada `2026-10-25`.
 - `2026-10-21`: `[CONFIRMADO]` Actualización a especificación ThinkingSeed Master v3.0. Integración de balizas `.context.yaml` (24 nodos) y mapa satelital `.context/tree.json`. Auditoría de madurez MetricsThinking™ (68.75% LLMOps Profile v3.0) y roadmap de remediación P1/P2 en `artifacts/plans/active/INFERRED_ROADMAP.md`. Extracción simbólica AST exhaustiva de 1 línea, eliminación de rutas absolutas locales y adición de análisis adversarial de superficie de tensión en Sección 7.
@@ -21,11 +22,11 @@ project_name: "CEA Brain"
 repository_name: "CEA Brain"
 project_type: "library"
 repository_mode: "single-project"
-generated_at: "2026-10-25T16:39:45-03:00"
+generated_at: "2026-10-26T00:00:00-03:00"
 generated_by: "Codex (GPT-5.6 Sol)"
 repository_root: "./"
 git_branch: "master"
-git_commit: "716e8fa"
+git_commit: "d1891bb"
 working_tree_state: "dirty"
 analysis_mode: "static+git+validated"
 coverage_level: "high"

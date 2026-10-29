@@ -1,10 +1,15 @@
 version: 1.0
 directory: schemas
 role: data_contracts
-purpose: "Definiciones estrictas de esquemas (Avro, JSON Schema, DDL de SQL) para control de deriva de datos."
+purpose: Esquemas formales JSON Schema para validación estricta bidireccional de entradas y resultados de auditoría.
 relevance: high
 crawl: true
 read_priority: p1
 seed_reference: optional
 token_density: sparse
-instructions: Contratos formales de datos. Consultar antes de emitir transformaciones SQL o PySpark.
+instructions: "Contratos formales de datos (INV-04). Todo payload se valida contra audit-input y audit-result."
+key_files:
+  - "audit-input.schema.json: Esquema canónico JSON Schema para AuditInput"
+  - "audit-result.schema.json: Esquema canónico JSON Schema para AuditResult"
+exported_to:
+  - "src/context_auditor"

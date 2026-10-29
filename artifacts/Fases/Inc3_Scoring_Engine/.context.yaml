@@ -1,0 +1,12 @@
+version: 1.0
+directory: artifacts/Fases/Inc3_Scoring_Engine
+role: namespace
+purpose: Subdominio inc3_scoring_engine bajo artifacts/fases/.
+relevance: medium
+crawl: true
+read_priority: p2
+seed_reference: optional
+tier1_preload: false
+inherited: true
+token_density: sparse
+instructions: Hereda directivas de artifacts/fases/.

@@ -1,10 +1,15 @@
 version: 1.0
 directory: config
 role: configuration
-purpose: "Parámetros de entorno (dev, staging, prod) y variables de configuración desacopladas."
+purpose: "Configuración declarativa de políticas de contexto, umbrales de scoring y perfiles de gobernanza."
 relevance: high
 crawl: true
 read_priority: p1
 seed_reference: optional
 token_density: sparse
-instructions: Variables y parámetros. NUNCA colocar claves secretas en texto plano.
+instructions: Variables y parámetros de auditoría y políticas de contexto. Prohibido persistir credenciales o tokens.
+key_files:
+  - "context_policy.json: Política canónica de ingeniería de contexto y perfiles de sesión"
+  - "scoring_defaults.yaml: Ponderaciones y umbrales para L1 Determinista y L2 Semántico"
+exported_to:
+  - "src/context_auditor"

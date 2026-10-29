@@ -1,0 +1,12 @@
+version: 1.0
+directory: artifacts/Fases/Inc1_Prompt_Core
+role: namespace
+purpose: Subdominio inc1_prompt_core bajo artifacts/fases/.
+relevance: medium
+crawl: true
+read_priority: p2
+seed_reference: optional
+tier1_preload: false
+inherited: true
+token_density: sparse
+instructions: Hereda directivas de artifacts/fases/.
